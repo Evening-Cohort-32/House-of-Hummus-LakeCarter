@@ -5,10 +5,10 @@ import { Veggies } from "./Vegetables.js"
 import { purchaseButton } from "./purchaseButton.js"
 
 export const FoodTruck = async () => {
-    const salesHTML = await Sales()
-    const sidesHtml = await Sides()
-    const vegetablesHTML = await Veggies()
     const entreesHtml = await entrees()
+    const vegetablesHTML = await Veggies()
+    const sidesHtml = await Sides()
+    const salesHTML = await Sales()
     const purchaseButtonHTML = purchaseButton
     return `
         <header class="header">
