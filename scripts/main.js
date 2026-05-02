@@ -8,3 +8,7 @@ const renderAllHTML = async () => {
 
 renderAllHTML()
 
+document.addEventListener("orderSubmitted",(event =>{
+    console.log("Order submitted re-rendering HTMl")
+    renderAllHTML()
+}))

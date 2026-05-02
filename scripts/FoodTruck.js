@@ -2,13 +2,14 @@ import { entrees } from "./Entrees.js"
 import { Sales } from "./Sales.js"
 import { Sides } from "./SideDishes.js"
 import { Veggies } from "./Vegetables.js"
+import { purchaseButton } from "./purchaseButton.js"
 
 export const FoodTruck = async () => {
     const salesHTML = await Sales()
     const sidesHtml = await Sides()
     const vegetablesHTML = await Veggies()
     const entreesHtml = await entrees()
-
+    const purchaseButtonHTML = purchaseButton
     return `
         <header class="header">
             <img src="./images/hummus.png" class="logo" />
@@ -28,7 +29,7 @@ export const FoodTruck = async () => {
         </article>
 
         <article>
-            <button id="purchase">Purchase Combo</button>
+            ${purchaseButtonHTML}
         </article>
 
         <article class="customerOrders">
