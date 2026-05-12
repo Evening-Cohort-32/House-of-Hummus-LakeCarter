@@ -56,10 +56,13 @@ sequenceDiagram
 > 🧨 Before you click the "Assessment Complete" button on the Learning Platform, add your answers below for each question and make a commit. It is your option to request a face-to-face meeting with a coach for a vocabulary review.
 
 1. Should transient state be represented in a database diagram? Why, or why not?
-   > Your answer here
+   > The transient state should not represented on the ERD as it is temporary data that is not saved in the database. Once the transient state is posted to the API that data will be saved in "purchases" and that is represented in the Database.
+
 2. In the **FoodTruck** module, you are **await**ing the invocataion of all of the component functions _(e.g. sales, veggie options, etc.)_. Why must you use the `await` keyword there? Explain what happens if you remove it.
-   > Your answer here
+   > The functions sales, veggie options, etc. are fetching information for the API and we need to tell the **FoodTruck** function to wait for the API to respond with the data. If we do not do this, the functions it will return and HTML strings with a bunch of Promises, because the API did not have time to respond the fetch request before the reset of the function ran. 
+
 3. When the user is making choices by selecting radio buttons, explain how that data is retained so that the **Purchase Combo** button works correctly.
-   > Your answer here
+   > When a choice is selected the selected choice's ID ,which is the 'value' of the radio button, is assigned to its corresponding key value on the transientState object. Once all selections are made all key values on the transientState object have been assigned an ID number, so that when the **Purchase Combo** button is clicked that data is then posted to the API database.
+
 4. You used the `map()` array method in the self assessment _(at least, you should have since it is a learning objective)_. Explain why that function is helpful as a replacement for a `for..of` loop.
-   > Your answer here
+   > The map() method is helpful because it creates a new array of processed results. Which in the project we then joined together to create an HTML string.
